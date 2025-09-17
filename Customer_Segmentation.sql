@@ -1,27 +1,27 @@
 -- Inspecting data
-SELECT * FROM sales_data_sample
+SELECT * FROM sales_data_sample;
 
 -- Checking unique values
-SELECT DISTINCT STATUS FROM sales_data_sample
-SELECT DISTINCT YEAR_ID FROM sales_data_sample
-SELECT DISTINCT PRODUCTLINE FROM sales_data_sample
-SELECT DISTINCT COUNTRY FROM sales_data_sample
-SELECT DISTINCT DEALSIZE FROM sales_data_sample
-SELECT DISTINCT TERRITORY FROM sales_data_sample
+SELECT DISTINCT STATUS FROM sales_data_sample;
+SELECT DISTINCT YEAR_ID FROM sales_data_sample;
+SELECT DISTINCT PRODUCTLINE FROM sales_data_sample;
+SELECT DISTINCT COUNTRY FROM sales_data_sample;
+SELECT DISTINCT DEALSIZE FROM sales_data_sample;
+SELECT DISTINCT TERRITORY FROM sales_data_sample;
 
 SELECT DISTINCT MONTH_ID FROM sales_data_sample
 WHERE YEAR_ID = 2005
-ORDER BY 1
+ORDER BY 1;
 
 SELECT DISTINCT MONTH_ID FROM sales_data_sample
 WHERE YEAR_ID = 2003
-ORDER BY 1
+ORDER BY 1;
 
 -- Which coutnry has the highest number of sales?
 SELECT COUNTRY, SUM(SALES) AS REVENUE
 FROM sales_data_sample
 GROUP BY COUNTRY
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 -- The USA has the highest revenue
 
 -- Which city has the highest number of sales in USA?
@@ -29,7 +29,7 @@ SELECT CITY, SUM(SALES) AS REVENUE
 FROM sales_data_sample
 WHERE COUNTRY = 'USA'
 GROUP BY CITY
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 -- San Rafael has the highest number of sales in the USA
 
 -- Which is the best product in United States of America (USA)?
@@ -37,34 +37,34 @@ SELECT COUNTRY, YEAR_ID, PRODUCTLINE, SUM(SALES) AS REVENUE
 FROM sales_data_sample
 WHERE COUNTRY = 'USA'
 GROUP BY COUNTRY, YEAR_ID, PRODUCTLINE
-ORDER BY 4 DESC
+ORDER BY 4 DESC;
 -- Classic Cars are the best selling products in the USA
 
 -- Let's start by grouping sales by productline.
 SELECT PRODUCTLINE, SUM(SALES) AS REVENUE FROM sales_data_sample
 GROUP BY PRODUCTLINE
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 
 SELECT YEAR_ID, SUM(SALES) AS REVENUE FROM sales_data_sample
 GROUP BY YEAR_ID
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 
 SELECT DEALSIZE, SUM(SALES) AS REVENUE FROM sales_data_sample
 GROUP BY DEALSIZE
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 
 
 -- What was the best month for sales in a specific year? How much was earned that month?
 SELECT MONTH_ID, SUM(SALES) AS REVENUE, COUNT(ORDERNUMBER) AS FREQUENCY FROM sales_data_sample
 WHERE YEAR_ID = 2004 --2005 --2003
 GROUP BY MONTH_ID
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
 
 -- November seems to be the best month, what product do they sell in November?
 SELECT MONTH_ID, PRODUCTLINE, SUM(SALES) AS REVENUE, COUNT(ORDERNUMBER) AS No_Orders FROM sales_data_sample
 WHERE MONTH_ID = 11 AND YEAR_ID = 2003 --change year to see the rest
 GROUP BY MONTH_ID, PRODUCTLINE
-ORDER BY 3 DESC
+ORDER BY 3 DESC;
 
 -- Who is our best customer (this could be best answered with RFM)?
 SELECT
@@ -75,10 +75,9 @@ SELECT
 	MAX(ORDERDATE) AS LastOrderDate,
 	(SELECT MAX(ORDERDATE) FROM sales_data_sample) AS MaxOrderDate, DATEDIFF(DD, MAX(ORDERDATE), (SELECT MAX(ORDERDATE) FROM sales_data_sample)) AS Recency
 FROM sales_data_sample
-GROUP BY CUSTOMERNAME
+GROUP BY CUSTOMERNAME;
 
 DROP TABLE IF EXISTS #rfm
-
 ;WITH rfm AS
 (
 	SELECT
@@ -122,7 +121,7 @@ FROM #rfm
 
 -- What products are most often sold together?
 SELECT * FROM sales_data_sample
-WHERE ORDERNUMBER = 10411
+WHERE ORDERNUMBER = 10411;
 
 -- SELECT ORDERNUMBER, COUNT(*) AS rn
 -- FROM sales_data_sample
@@ -146,4 +145,4 @@ SELECT DISTINCT ORDERNUMBER, STUFF(
 								, 1, 1, '') AS ProductCodes
 
 FROM sales_data_sample AS s
-ORDER BY 2 DESC
+ORDER BY 2 DESC;
